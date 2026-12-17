@@ -6,14 +6,20 @@ from typing import Any
 import httpx2
 from mcp.server import MCPServer
 
+import dotenv
+import os
+
 logger = logging.getLogger(__name__)
 
 mcp = MCPServer("horse_mcp")
 
 logger.info("Starting horse MCP server")
+dotenv.load_dotenv()  # Load environment variables from .env file   
 
 # Constants
-API_BASE_URL = "http://127.0.0.1:5000"
+USE_LOCAL_OVER_QDRANT = os.getenv("USE_LOCAL_OVER_QDRANT", False).lower() == True
+
+API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:5000")
 USER_AGENT = "horse_app/1.0"
 
 async def make_request(url: str) -> dict[str, Any] | None:
